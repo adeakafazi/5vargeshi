@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<title>5-vargëshi</title>
+
+<style>
+body {
+  font-family: Arial;
+  text-align: center;
+  background: #0b4f7a;
+  color: white;
+}
+
+.words {
+  margin: 20px;
+}
+
+.word {
+  display: inline-block;
+  padding: 8px 12px;
+  margin: 5px;
+  background: white;
+  color: black;
+  border-radius: 6px;
+  cursor: grab;
+}
+
+.board {
+  margin-top: 40px;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  margin: 10px;
+}
+
+.box {
+  min-width: 120px;
+  min-height: 40px;
+  border: 2px dashed white;
+  margin: 5px;
+  padding: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<h2>Krijo 5-vargëshin</h2>
+
+<!-- Fjalët e përziera -->
+<div class="words" id="words"></div>
+
+<!-- Forma (vetëm kuti bosh) -->
+<div class="board">
+
+  <div class="row">
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  </div>
+
+  <div class="row">
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  </div>
+
+  <div class="row">
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  </div>
+
+  <div class="row">
+    <div class="box" style="width:300px;" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  </div>
+
+  <div class="row">
+    <div class="box" ondrop="drop(event)" ondragover="allowDrop(event)"></div>
+  </div>
+
+</div>
+
+<script>
+let words = [
+  "Libri",
+  "i mrekullueshëm", "i bukur",
+  "mëson", "ndihmon", "edukon",
+  "Libri është mësues i mençur",
+  "miku im"
+];
+
+// përziej
+words.sort(() => Math.random() - 0.5);
+
+let container = document.getElementById("words");
+
+words.forEach((word, i) => {
+  let div = document.createElement("div");
+  div.innerText = word;
+  div.className = "word";
+  div.draggable = true;
+  div.id = "w" + i;
+
+  div.ondragstart = (e) => {
+    e.dataTransfer.setData("text", e.target.id);
+  };
+
+  container.appendChild(div);
+});
+
+function allowDrop(e) {
+  e.preventDefault();
+}
+
+function drop(e) {
+  e.preventDefault();
+  let data = e.dataTransfer.getData("text");
+  e.target.appendChild(document.getElementById(data));
+}
+</script>
+
+</body>
+</html>
